@@ -1,6 +1,6 @@
 # Upgrading from prior v4 versions
 
-Due to major and breaking changes it is recommended to start over with a new installation of the skin. After the new version is running smoothly, start from there with you customization.
+Due to major and breaking changes it is recommended to start over with a new installation of the skin. After the new version is running smoothly, start from there with your customization (wiki article will follow).
 
 ## Steps for upgrading
 

@@ -2,7 +2,7 @@
 
 ## Basic Setup
 
-The basics: for having live data shown in the charts and gauges, you need
+For having live data shown in the charts and gauges, you need:
 * A data source (in most cases this your weather station, but it is not limited to this unique source)
 * A MQTT Broker for publishing data from the source and subscribing to the topics you publish
 * Enabling the data source to emit data using MQTT. With weewx, install https://github.com/matthewwall/weewx-mqtt and get it running by following the instructions there
@@ -29,7 +29,7 @@ You need to set up the MQTT client for the frontend, this client is subscribing 
                         [[[[[[weather_{any_distinctive_string_that_is_valid_for_topics}/loop]]]]]]
                             type = JSON
 ```
-**Note**: if your site is using https://, you need to set up an encrypted broker connection also (wss://, probably a different port) or it won't work.
+**Note**: if your site is using `https://`, you need to set up an encrypted broker connection also (`wss://` and probably a different port) or it won't work in most browsers, they won't accept such a mix of encrypted/unencrypted connections. `http://` with `wss://`, on the other hand, should work.
 
 Next step, configure `payload_key` of each gauge/chart and reading:
 
@@ -71,4 +71,4 @@ From `Bootstrap/skin.conf`:
 
 ## Advanced Setup
 
-A description for a more advanced MQTT setup will be availlable inthe future.
+A description for a more advanced MQTT setup will be available in the future.

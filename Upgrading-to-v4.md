@@ -6,7 +6,7 @@ Due to major and breaking changes it is recommended to start over with a new ins
 
 ### Back up your old settings and files:
 
-(in /etc/weewx) *
+(in `/etc/weewx`) *
 
 * weewx.conf
 * skins/Images
@@ -15,7 +15,7 @@ Due to major and breaking changes it is recommended to start over with a new ins
 
 ### Remove the old version
 
-* remove the config sections "HTMLPages", "Images" and "BigImages" and their contents from weewx.conf:
+* remove the config sections "HTMLPages", "Images" and "BigImages" and their contents from `weewx.conf`:
 ```
 [StdReport]
 ...
@@ -27,13 +27,13 @@ Due to major and breaking changes it is recommended to start over with a new ins
       ...
 ```
 
-(in /etc/weewx) *
+(in `/etc/weewx`) *
 
 * remove skins/Images
 * remove skins/languages
 * remove skins/Bootstrap
 
-(in /usr/share/weewx/bin/user) * 
+(in `/usr/share/weewx/bin/user`) * 
 
 * remove gauges.py
 * remove gaugegenerator.py

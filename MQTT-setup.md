@@ -17,7 +17,7 @@ For having live data shown in the charts and gauges, you need:
 ```
 The MQTT Broker must be publicly available for viewing live data over the internet, to make it easy for now, the assumption is, you use a public MQTT without needing any credentials. If you decide to use [HiveMQ](https://www.hivemq.com/public-mqtt-broker/), as in the examples, some limitations may apply. In any case, make sure you define your own, unique topic to avoid interference with other users of the service.
 
-You need to set up the MQTT client for the frontend, this client is subscribing to the topic the MQTT client in the backend ist publishing to. in `Bootstrap/skin.conf`:
+You need to set up the MQTT client for the front end, this client is subscribing to the topic the MQTT client in the backend ist publishing to. You can do this in the skin's config file or in weewx.conf. In `skin.conf`:
 ```
 [JSONGenerator]
     ...
@@ -29,13 +29,27 @@ You need to set up the MQTT client for the frontend, this client is subscribing 
                         [[[[[[weather_{any_distinctive_string_that_is_valid_for_topics}/loop]]]]]]
                             type = JSON
 ```
+In `weewx.conf`:
+```
+[StdReport]
+    ...
+    [[Bootstrap]]
+        ...
+        [[[JSONGenerator]]]
+            [[[[MQTT]]]]
+                [[[[[connections]]]]]
+                    [[[[[[public_mqtt]]]]]]
+                        broker_connection = broker_connection = ws://broker.hivemq.com:8000/mqtt
+                        [[[[[[[topics]]]]]]]
+                            [[[[[[[[weather_{any_distinctive_string_that_is_valid_for_topics}/loop]]]]]]]]
+```
 **Note**: if your site is using `https://`, you need to set up an encrypted broker connection also (`wss://` and probably a different port) or it won't work in most browsers, they won't accept such a mix of encrypted/unencrypted connections. `http://` with `wss://`, on the other hand, should work.
 
 Next step, configure `payload_key` of each gauge/chart and reading:
 
 The `payload_key` is depending of the data source. If you set up everything as described above, for showing "outTemp" it will be outTemp_F. If you use METRIC or METRICWX it will be outTemp_C:
 
-From `Bootstrap/skin.conf`:
+From `skin.conf`:
 
 ```
 [LiveGauges]
@@ -71,4 +85,4 @@ From `Bootstrap/skin.conf`:
 
 ## Advanced Setup
 
-A description for a more advanced MQTT setup will be available in the future.
+A description for a more advanced MQTT setup will be available in the future, in the meantime see `skin.conf` for some examples using multiple, or encrypted brokers.

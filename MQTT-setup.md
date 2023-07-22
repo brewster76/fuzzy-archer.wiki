@@ -3,8 +3,8 @@
 ## Basic Setup
 
 For having live data shown in the charts and gauges, you need:
-* A data source (in most cases this your weather station, but it is not limited to this unique source)
-* A MQTT Broker for publishing data from the source and subscribing to the topics you publish
+* One or more data sources (in most cases this your weather station, but it is not limited to this unique source)
+* One or more MQTT Brokers for publishing data from the source and subscribing to the topics you publish
 * Enabling the data source to emit data using MQTT. With weewx, install https://github.com/matthewwall/weewx-mqtt and get it running by following the instructions there
 * The extension will enable an MQTT client to publish your weather data. Configure the extension and set binding to loop packets, for having data available on the live page more or less instantly.
 ```
@@ -17,7 +17,7 @@ For having live data shown in the charts and gauges, you need:
 ```
 The MQTT Broker must be publicly available for viewing live data over the internet, to make it easy for now, the assumption is, you use a public MQTT without needing any credentials. If you decide to use [HiveMQ](https://www.hivemq.com/public-mqtt-broker/), as in the examples, some limitations may apply. In any case, make sure you define your own, unique topic to avoid interference with other users of the service.
 
-You need to set up the MQTT client for the front end, this client is subscribing to the topic the MQTT client in the backend ist publishing to. You can do this in the skin's config file or in weewx.conf. In `skin.conf`:
+You need to set up the MQTT client for the front end, this client is subscribing to the topic the MQTT client in the backend ist publishing to. You can do this in the skin's config file or in weewx.conf. The preferred way is to do this in `weewx.conf` in the [StdReport][[Defaults]] section, so your config will be available to any installation instance of the skin. In `skin.conf`:
 ```
 [JSONGenerator]
     ...
@@ -33,7 +33,7 @@ In `weewx.conf`:
 ```
 [StdReport]
     ...
-    [[Bootstrap]]
+    [[Defaults]]
         ...
         [[[JSONGenerator]]]
             [[[[MQTT]]]]
@@ -83,6 +83,48 @@ From `skin.conf`:
             decimals = 1
 ```
 
+Since the payload_key is tied to the set unit_system in the [[MQTT]] section, you have to override it for every Gauge/Chart which uses a unit which is not the same in every unit_system. You can limit this configuration to the payload_key, if the other settings fit your needs. Do this in `weewx.conf` [StdReport][[Defaults]], as the payload_key is not depending on the presented unit system for a translation.
+
+```
+[StdReport]
+    [[Defaults]]
+    ...    
+        [[[LiveGauges]]]
+            [[[[outTemp]]]]
+                payload_key = outTemp_C
+            
+            [[[[barometer]]]]
+                payload_key = barometer_mbar
+            
+            [[[[windSpeed]]]]
+                payload_key = windSpeed_mps
+            
+            [[[[windGust]]]]
+                payload_key = windGust_mps
+        
+        [[[LiveCharts]]]
+            
+            [[[[outTemp]]]]
+                [[[[[outTemp]]]]]
+                    payload_key = outTemp_C
+                [[[[[dewpoint]]]]]
+                    payload_key = dewpoint_C
+            
+            [[[[barometer]]]]
+                [[[[[barometer]]]]]
+                    payload_key = barometer_mbar
+            
+            [[[[rain]]]]
+                [[[[[rain]]]]]
+                    payload_key = rain_mm
+            
+            [[[[wind]]]]
+                [[[[[windSpeed]]]]]
+                    payload_key = windSpeed_mps
+                [[[[[windGust]]]]]
+                    payload_key = windGust_mps
+```
+
 ## Advanced Setup
 
-A description for a more advanced MQTT setup will be available in the future, in the meantime see `skin.conf` for some examples using multiple, or encrypted brokers.
+A description for a more advanced MQTT setup may be available in the future, in the meantime see `skin.conf` for some examples using multiple, or encrypted brokers.

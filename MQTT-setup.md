@@ -47,7 +47,7 @@ In `weewx.conf`:
 
 Next step, configure `payload_key` of each gauge/chart and reading:
 
-The `payload_key` is depending of the data source. If you set up everything as described above, for showing "outTemp" it will be outTemp_F. If you use METRIC or METRICWX it will be outTemp_C:
+The `payload_key` is depending on the data source. If you set up everything as described above, for showing "outTemp" it will be outTemp_F. If you use METRIC or METRICWX it will be outTemp_C:
 
 From `skin.conf`:
 

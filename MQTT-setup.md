@@ -12,12 +12,12 @@ For having live data shown in the charts and gauges, you need:
     [[MQTT]]
         server_url = mqtt://broker.hivemq.com:1883/
         topic = weather_{any_distinctive_string_that_is_valid_for_topics}
-        unit_system = METRIC # or whatever you prefer but note, this will have an impact on the "payload_key" for charts and gauges
+        unit_system = METRIC # or whatever you prefer, but note, this will have an impact on the "payload_key" for charts and gauges
         binding = loop
 ```
 The MQTT Broker must be publicly available for viewing live data over the internet, to make it easy for now, the assumption is, you use a public MQTT without needing any credentials. If you decide to use [HiveMQ](https://www.hivemq.com/public-mqtt-broker/), as in the examples, some limitations may apply. In any case, make sure you define your own, unique topic to avoid interference with other users of the service.
 
-You need to set up the MQTT client for the front end, this client is subscribing to the topic the MQTT client in the backend ist publishing to. You can do this in the skin's config file or in weewx.conf. The preferred way is to do this in `weewx.conf` in the [StdReport][[Defaults]] section, so your config will be available to any installation instance of the skin. In `skin.conf`:
+You need to set up the MQTT client for the front end, this client is subscribing to the topic the MQTT client in the backend ist publishing to. You can do this in the skin's config file or in weewx.conf. The preferred way is to do this in `weewx.conf` in the `[StdReport][[Defaults]]` section, so your config will be available to any installation instance of the skin. In `skin.conf`:
 ```
 [JSONGenerator]
     ...

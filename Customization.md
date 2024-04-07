@@ -206,3 +206,20 @@ You can add an observation type an existing chart. For instance, if you want to 
                     lineColor = '#7f1ae5'
                     decimals = 1
 ```
+
+# Custom pages
+
+Let's say, you want to exchange the about page with your own. Create a template file `extra.html.tmpl` and tell CheetahGenerator to handle it. Then exchange about with extra in the `navigation_items`. Then configure your new page in the `[[[[extra]]]]` stanza as below.
+
+```
+        [[[CheetahGenerator]]]
+            [[[[HTMLFiles]]]]
+                [[[[[extra]]]]]
+                    template = extra.html.tmpl
+        [[[Navigation]]]
+            navigation_items = index, stats, history, news, extra
+            [[[[extra]]]]
+                text = About
+                href = extra.html
+                icon = bi-question-square # insert bootstrap icon here: bi-{icon} see [Bootstrap Icons](https://icons.getbootstrap.com/)
+```

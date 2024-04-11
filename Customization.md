@@ -67,6 +67,47 @@ You can set your web pages to be generated in multiple languages. If you do so, 
 ```
 The above example will generate a German report in your default `HTML_ROOT` (`public_html/Bootstrap), an English report in `public_html/Bootstrap/en` and a french report in `public_html/Bootstrap/fr`. Notice the `[[[TranslationLinks]]]` stanza: it will generate a language selector menu item to let you easily switch languages when browsing your web page.
 
+# Example
+
+The following example is an excerpt of weewx.conf. It will result in a english translated page, using the en_US locale, kilometers per hour instead of miles per hour for group_speed and setting the Footer text to "My custom footer text". Also, two news items will be shown on the "News" page. Also, a custom chart "inTemp", appearing as first chart, and the preconfigured "radiation" chart, as the last chart, is configured.
+
+[StdReport]
+    [[Bootstrap]]
+        skin = Bootstrap
+        HTML_ROOT = /var/www/html/weewx/Bootstrap/en
+        lang = en
+        enable = true
+        locale = en_US
+
+        [[[Units]]]
+            [[[[Groups]]]]
+                group_speed = km_per_hour
+
+        [[[Texts]]]
+            Footer Text = "My custom footer text."
+
+        [[[News]]]
+            [[[[February 3, 2023]]]]
+                header = "Big News!"
+                body = "We have big news!"
+                img_src = "path/to/big_news.jpg"
+                img_alt = "Big News!"
+                img_title = "We have big news!"
+            [[[[December 7, 2022]]]]
+                header = "News"
+                body = "We have news, but no pictures."
+
+        [[[LiveCharts]]]
+            live_chart_items = inTemp, outTemp, barometer, rain, outHumidity, wind, windDir, radiation # radiation is already preconfigured in skin.conf
+            [[[[inTemp]]]]
+                [[[[[inTemp]]]]]
+                    payload_key = inTemp_F
+                    showMaxMarkPoint = true
+                    showMinMarkPoint = true
+                    showAvgMarkLine = true
+                    lineColor = '#b44242'
+                    decimals = 1
+
 # Removing / Adding predefined gauges and charts
 
 Not every weather station provides every observation type. Most will at least provide outTemp, outHumidity and barometer, many will provide windDir, windGust and windSpeed, also a rain gauge ist very common. Less hardware will provide luminosity, radiation or UV readings. Out of the box, this skin provides and activates six `LiveGauges` (outTemp, barometer, windDir, outHumidity, windSpeed, windGust) and six `LiveCharts` (outTemp/dewpoint, barometer, precipitation, outHumidity, windSpeed/windGust, windDir), in that exact specified order. Other `LiveCharts`, the "radiation"-chart (a combined radiation/maxSolarRad/UV chart) and the `lightning_strikes`-chart, are configured but not activated.

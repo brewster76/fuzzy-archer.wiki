@@ -39,7 +39,7 @@ In `weewx.conf`:
             [[[[MQTT]]]]
                 [[[[[connections]]]]]
                     [[[[[[public_mqtt]]]]]]
-                        broker_connection = broker_connection = ws://broker.hivemq.com:8000/mqtt
+                        broker_connection = ws://broker.hivemq.com:8000/mqtt
                         [[[[[[[topics]]]]]]]
                             [[[[[[[[weather_{any_distinctive_string_that_is_valid_for_topics}/loop]]]]]]]]
 ```

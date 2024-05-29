@@ -250,7 +250,7 @@ You can add an observation type an existing chart. For instance, if you want to 
 
 # Custom pages
 
-Let's say, you want to exchange the about page with your own. Create a template file `extra.html.tmpl` and tell CheetahGenerator to handle it. Then exchange about with extra in the `navigation_items`. Then configure your new page in the `[[[[extra]]]]` stanza as below.
+Let's say, you want to exchange the about page with your own. Create a template file `extra.html.tmpl` and tell CheetahGenerator to handle it. Then exchange `about` with `extra` in the `navigation_items`. Then configure your new page in the `[[[[extra]]]]` stanza as below.
 
 ```
         [[[CheetahGenerator]]]

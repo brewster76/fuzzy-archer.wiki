@@ -32,6 +32,19 @@ This will set the language to German, translating labels an texts. Behind the sc
 ...
 ```
 
+# Localisation
+
+WeeWX 5.1.0 an higher supports setting a Locale for each report, see https://www.weewx.com/docs/5.1/custom/custom-reports/#changing-languages
+The desired locale has to be available on the system WeeWX is run. You now can set language and locale like this:
+```
+...
+[StdReport]
+    [[Bootstrap]]
+        skin = Bootstrap
+        lang = de_AT.utf8  # German Austria
+...
+```
+
 # Multi-language installation
 
 You can set your web pages to be generated in multiple languages. If you do so, you have to configure a report for each and every language you want to generate a web page for. You do this like this in your `weewx.conf`:

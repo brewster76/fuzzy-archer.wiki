@@ -277,3 +277,23 @@ Let's say, you want to exchange the about page with your own. Create a template 
                 href = extra.html
                 icon = bi-question-square # insert bootstrap icon here: bi-{icon} see [Bootstrap Icons](https://icons.getbootstrap.com/)
 ```
+
+# Custom Navigation
+
+Extending on from Custom Pages in the navigation menu is the option to use a dropdown navigation menu with submenu items. 
+
+```
+        [[[Navigation]]]
+            navigation_items = index, stats, history, webcams, news, extra
+            [[[[webcams]]]]
+                text = Webcams
+                href = "#"
+                icon = bi-camera-video
+                navigation_items = webcam1, webcam2
+                [[[[[webcam1]]]]]
+                    text = Webcam 1
+                    href = webcam.html
+                [[[[[webcam2]]]]]
+                    text = Webcam 2
+                    href = webcam2.html
+```

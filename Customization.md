@@ -78,12 +78,12 @@ You can set your web pages to be generated in multiple languages. If you do so, 
 
 ...
 ```
-The above example will generate a German report in your default `HTML_ROOT` (`public_html/Bootstrap), an English report in `public_html/Bootstrap/en` and a french report in `public_html/Bootstrap/fr`. Notice the `[[[TranslationLinks]]]` stanza: it will generate a language selector menu item to let you easily switch languages when browsing your web page.
+The above example will generate a German report in your default `HTML_ROOT` (`public_html/Bootstrap`), an English report in `public_html/Bootstrap/en` and a french report in `public_html/Bootstrap/fr`. Notice the `[[[TranslationLinks]]]` stanza: it will generate a language selector menu item to let you easily switch languages when browsing your web page.
 
 # Example
 
 The following example is an excerpt of weewx.conf. It will result in a english translated page, using the en_US locale, kilometers per hour instead of miles per hour for group_speed and setting the Footer text to "My custom footer text". Also, two news items will be shown on the "News" page. Also, a custom chart "inTemp", appearing as first chart, and the preconfigured "radiation" chart, as the last chart, is configured.
-
+```
 [StdReport]
     [[Bootstrap]]
         skin = Bootstrap
@@ -120,7 +120,7 @@ The following example is an excerpt of weewx.conf. It will result in a english t
                     showAvgMarkLine = true
                     lineColor = '#b44242'
                     decimals = 1
-
+```
 # Removing / Adding predefined gauges and charts
 
 Not every weather station provides every observation type. Most will at least provide outTemp, outHumidity and barometer, many will provide windDir, windGust and windSpeed, also a rain gauge ist very common. Less hardware will provide luminosity, radiation or UV readings. Out of the box, this skin provides and activates six `LiveGauges` (outTemp, barometer, windDir, outHumidity, windSpeed, windGust) and six `LiveCharts` (outTemp/dewpoint, barometer, precipitation, outHumidity, windSpeed/windGust, windDir), in that exact specified order. Other `LiveCharts`, the "radiation"-chart (a combined radiation/maxSolarRad/UV chart) and the `lightning_strikes`-chart, are configured but not activated.

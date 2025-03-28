@@ -297,3 +297,77 @@ Extending on from Custom Pages in the navigation menu is the option to use a dro
                     text = Webcam 2
                     href = webcam2.html
 ```
+
+# Custom History Tables
+
+Custom history tables can be configured in the same manner, a other custom items. Overwrite the table_items in your skin.conf and add your custom tables:
+
+```
+        [[[HistoryReport]]]
+            history_items = min_temp, avg_temp, max_temp, rain, rain_days, rain_rate, max_wind, summer_days, hot_days, desert_days, vegetations_days, frost_days, ice_days, NOAA
+            [[[[rain_rate]]]]
+                obs_type = rainRate
+                aggregate_type = max
+                summary_column = true
+            
+            [[[[summer_days]]]]
+                obs_type = outTemp
+                colors = summerDays, count    # colors are derived from obs_type per default, specify colors from [Colors] to override
+                units = ""    # Override default table units label
+                aggregate_type = max_ge
+                aggregate_threshold = 25, degree_C
+                summary_column = true
+            
+            [[[[hot_days]]]]
+                obs_type = outTemp
+                colors = hotDays, count    # colors are derived from obs_type per default, specify colors from [Colors] to override
+                units = ""    # Override default table units label
+                aggregate_type = max_ge
+                aggregate_threshold = 30, degree_C
+                summary_column = true
+            
+            [[[[desert_days]]]]
+                obs_type = outTemp
+                colors = desertDays, count    # colors are derived from obs_type per default, specify colors from [Colors] to override
+                units = ""    # Override default table units label
+                aggregate_type = max_ge
+                aggregate_threshold = 35, degree_C
+                summary_column = true
+            
+            [[[[vegetations_days]]]]
+                obs_type = outTemp
+                colors = vegetationDays, count    # colors are derived from obs_type per default, specify colors from [Colors] to override
+                units = ""    # Override default table units label
+                aggregate_type = avg_ge
+                aggregate_threshold = 5, degree_C
+                summary_column = true
+            
+            [[[[frost_days]]]]
+                obs_type = outTemp
+                colors = frostDays, count    # colors are derived from obs_type per default, specify colors from [Colors] to override
+                units = ""    # Override default table units label
+                aggregate_type = min_le
+                aggregate_threshold = 0, degree_C
+                summary_column = true
+            
+            [[[[ice_days]]]]
+                obs_type = outTemp
+                colors = iceDays, count    # colors are derived from obs_type per default, specify colors from [Colors] to override
+                units = ""    # Override default table units label
+                aggregate_type = max_le
+                aggregate_threshold = 0, degree_C
+                summary_column = true
+```
+
+And don't forget to define translated tableheaders:
+
+```
+        [[[Texts]]]
+            rain_rate_tableheader_text = Max. Niederschlagsintensität (15 min. Intervall)
+            summer_days_tableheader_text = Anzahl Sommertage (Maximaltempertatur ≥ 25 °C)
+            hot_days_tableheader_text = Anzahl heißer Tage (Maximaltempertatur ≥ 30 °C)
+            desert_days_tableheader_text = Anzahl Wüstentage (Maximaltemperatur ≥ 35 °C)
+            vegetations_days_tableheader_text = Vegetationstage (Durchschnittstemperatur ≥ 5 °C)
+            frost_days_tableheader_text = Anzahl Frosttage (Minimaltemperatur ≤ 0 °C)
+            ice_days_tableheader_text = Anzahl Eistage (Maximaltemperatur ≤ 0 °C)
+```

@@ -20,7 +20,7 @@ These `skin.conf` based settings are overridden by the settings in a specific `l
 ...
 ```
 
-This will set the language to German, translating labels an texts. Behind the scene, this setting also changes the `unit_system` to `metricwx`, and setting the locale to `de_DE` (Germany). By today, this locale setting has limited effect, especially for a multi-language installation. WeeWX currently doesn't support different locales for different reports. If you speak German, but want to use a different locale (for instance: Switzerland), you can override the default setting from `lang/de.conf` in the skin's configuration section in `weewx.conf` like this:
+This will set the language to German, translating labels an texts. Behind the scene, this setting also changes the `unit_system` to `metricwx`, and setting the locale to `de_DE` (Germany). If you speak German, but want to use a different locale (for instance: Switzerland), you can override the default setting from `lang/de.conf` in the skin's configuration section in `weewx.conf` like this:
 
 ```
 ...
